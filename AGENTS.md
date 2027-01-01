@@ -15,10 +15,11 @@ Before modifying scripts, Studio instances, 3D assets, or UI frames, read the ma
 > [!IMPORTANT]
 > Never hardcode economy values, Stage costs, damage numbers, or raid timers inside gameplay scripts. Put all tuning values in `ReplicatedStorage/Shared/Config/` ModuleScripts.
 
-## 2. Documentation and project management split
+## 2. Documentation, LihFolk Vault, and project management split
 
-- **Local repository (`AGENTS.md`, `docs/*.md`).** Authoritative technical specifications and contracts for AI agents, scripts, and design reviews.
-- **GitHub Issues and GitHub Projects v2.** Authoritative tracker for sprint tasks, asset production status, bug reports, milestones, and the pinned Live Map Lock issue.
+- **Local repository (`AGENTS.md`, `docs/*.md`).** Authoritative game-specific specifications, numbers, schemas, and contracts for **99 Nights Bunker & Outpost**. Every developer on the 3-person team keeps this repository cloned locally.
+- **LihFolk Vault (`LihFolk Vault V2`).** Authoritative Roblox reference for Luau patterns, remotes, DataStores, security, UI, Blender workflows, skills, and quality rubrics. Before building or debugging a Roblox system, query the vault with `python "../LihFolk Vault V2/_tools/vault.py" "<task or bug>"` (or `py` on Windows), cite the notes you used, and check generated systems and assets against `skills/quality-score/rubrics/<type>.md` (hard gates must pass, minimum 8.5/10).
+- **GitHub Issues and GitHub Projects v2.** Authoritative Kanban tracker (`Backlog`, `Ready`, `In progress`, `In review`, `Done`) for sprint tasks, asset production status, bug reports, milestones, and the pinned Live Map Lock issue.
 - When a mechanic, Stage value, or Asset ID changes during development, update the matching `docs/*.md` file in the same change before generating Luau code or assets.
 
 ## 3. Luau and Roblox engineering standards

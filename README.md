@@ -2,7 +2,9 @@
 
 Documentation and project management repository for the Roblox survival-raiding tycoon game **99 Nights Bunker & Outpost**.
 
-Markdown files in this repository are the single source of truth for gameplay rules, economy numbers, asset budgets, architecture, and AI agents. Day-to-day sprint tracking, asset production, and bug triage live in GitHub Issues and the [GitHub Project board](https://github.com/users/Tugeru/projects/5).
+All three developers on the team clone this repository as the shared reference for game design specs, economy numbers, asset budgets, architecture, and AI agent rules. Day-to-day task tracking, asset production, and bug triage run through GitHub Issues and the [Kanban Project board](https://github.com/users/Tugeru/projects/5).
+
+This repository covers project-specific specs for **99 Nights Bunker & Outpost**. General Roblox engineering skills, Luau conventions, security checklists, Blender workflows, and quality rubrics come from the shared **LihFolk Vault** workspace alongside this repository.
 
 ## Documentation index
 
@@ -17,9 +19,19 @@ Read these files in order before writing Luau scripts, building 3D models, or la
 
 ## Project management links
 
-- **Project board:** [99 Nights Bunker & Outpost (GitHub Project)](https://github.com/users/Tugeru/projects/5)
+- **Kanban board:** [99 Nights Bunker & Outpost (GitHub Project)](https://github.com/users/Tugeru/projects/5) (`Backlog`, `Ready`, `In progress`, `In review`, `Done`, with `Kanban`, `Asset Pipeline`, `Open Bugs`, and `My items` views)
 - **Live Map Lock:** [Pinned Issue #1](https://github.com/Tugeru/99-nights-bunker-docs/issues/1) (claim before editing `.rbxl` terrain or `Workspace` geometry)
 - **Design workspace:** [Figma Workspace](https://www.figma.com/design/PVOwdCMAICSdlQrnNM8C5d/99-Nights-Bunker---Outpost?t=u5rCXMFGzpXczzaK-1)
+
+## Shared engineering knowledge (LihFolk Vault)
+
+Keep `LihFolk Vault V2` cloned alongside this repository. Query it before implementing Roblox systems, remotes, DataStores, UI, or Blender models:
+
+```bash
+python "../LihFolk Vault V2/_tools/vault.py" "<task or bug in plain words>"
+```
+
+On Windows without `python` on `PATH`, run `py` instead. Score finished systems and assets against `LihFolk Vault V2/skills/quality-score/rubrics/<type>.md` (minimum score 8.5/10 with all hard gates passing).
 
 ## Quickstart
 

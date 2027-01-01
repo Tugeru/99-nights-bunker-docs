@@ -55,21 +55,22 @@ This repository and its linked [GitHub Project board](https://github.com/users/T
 
 | Field | Values | Purpose |
 | --- | --- | --- |
-| Status | Todo, In Progress, Done | Tracks day-to-day execution on the Sprint Board |
+| Status | Backlog, Ready, In progress, In review, Done | Kanban columns for day-to-day execution across the 3-person dev team |
 | Track | Engineering, Asset Pipeline | Separates code and setup tasks from 3D and UI asset production |
 | Priority | P0 - Blocker, P1 - High, P2 - Medium, P3 - Low | Orders execution inside each milestone |
 | Phase | Phase 1: Greybox, Phase 2: Systems, Phase 3: Art & UI, Phase 4: Launch | Matches the four repository milestones |
 | Area | Scripting, Map / Studio, 3D (Blender), UI (Figma), QA | Routes issues to the right discipline and MCP pipeline |
 | Platform | Shared, Linux (Tuxblox), Windows (Studio), Mobile | Flags OS-specific or mobile-specific work and bugs |
 
-Save three views in the GitHub Project UI:
+The GitHub Project includes four pre-configured views:
 
-1. **Sprint Board.** Board layout grouped by `Status` for daily engineering and studio work.
-2. **Asset Pipeline.** Table or board filtered by `Track: Asset Pipeline` to track all 33 Blender and Figma items.
-3. **Open Bugs.** Table filtered by `label:type:bug` and `is:open` for playtest triage.
+1. **Kanban.** Main Kanban board grouped by `Status` (`Backlog`, `Ready`, `In progress`, `In review`, `Done`) covering every task and asset.
+2. **Asset Pipeline.** Kanban board filtered by `track:"Asset Pipeline"` for all 33 Blender and Figma items.
+3. **Open Bugs.** Table filtered by `is:open label:type:bug` for playtest triage.
+4. **My items.** Table filtered by `assignee:@me` so each developer sees their own assigned work.
 
 ### Session sync ritual
 
-1. **Before starting a session.** Assign yourself an open GitHub issue, move its Status to In Progress on the [Project board](https://github.com/users/Tugeru/projects/5), and check [Issue #1 (Live Map Lock)](https://github.com/Tugeru/99-nights-bunker-docs/issues/1) before opening Roblox Studio or Tuxblox.
-2. **During asset production.** Comment progress on the matching `[Asset] <Asset ID>` issue as Blender MCP or Figma MCP outputs move from Greybox to Modeled, Exported, and Imported in Studio.
-3. **End of milestone.** Commit any economy or mechanic updates to [docs/MECHANICS_ECONOMY.md](MECHANICS_ECONOMY.md) and [docs/PRD.md](PRD.md) before closing milestone issues so AI coding agents always read the latest ground truth.
+1. **Before starting a session.** Pull the latest docs (`git pull origin main`), pick an item from `Ready` on the [Kanban board](https://github.com/users/Tugeru/projects/5), assign yourself, move it to `In progress`, and check [Issue #1 (Live Map Lock)](https://github.com/Tugeru/99-nights-bunker-docs/issues/1) before opening Roblox Studio or Tuxblox.
+2. **During implementation and asset production.** Consult `LihFolk Vault V2` for Roblox conventions and rubrics, and comment progress on the matching issue as scripts or Blender and Figma outputs move from `In progress` to `In review` and `Done`.
+3. **End of milestone.** Commit any economy or mechanic updates to [docs/MECHANICS_ECONOMY.md](MECHANICS_ECONOMY.md) and [docs/PRD.md](PRD.md) before moving milestone issues to `Done` so all three developers and AI agents read the latest ground truth.
