@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a gameplay, networking, mobile, or tooling bug.
+labels: ["type:bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Linux (Tuxblox)
+        - Windows (Studio)
+        - Mobile
+        - Shared
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0 - Blocker
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Scripting
+        - Map / Studio
+        - 3D (Blender)
+        - UI (Figma)
+        - QA
+    validations:
+      required: true
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Reproduction steps
+      description: Provide exact numbered steps to reproduce the bug.
+      placeholder: |
+        1. Enter Outpost 1 bunker.
+        2. Trigger Fuse Box sabotage from Player 2.
+        3. Observe door transition behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what the spec in docs/ says should happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Describe what happened instead, including output log errors or screenshots.
+    validations:
+      required: true

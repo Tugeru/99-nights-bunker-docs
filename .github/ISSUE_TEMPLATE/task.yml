@@ -1,0 +1,85 @@
+name: Engineering, balance, or setup task
+description: Track a feature, balance adjustment, or project setup task.
+labels: ["type:feature"]
+body:
+  - type: dropdown
+    id: task_type
+    attributes:
+      label: Task type
+      options:
+        - Feature (type:feature)
+        - Balance (type:balance)
+        - Setup (type:setup)
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options:
+        - "Phase 1: Greybox"
+        - "Phase 2: Systems"
+        - "Phase 3: Art & UI"
+        - "Phase 4: Launch"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0 - Blocker
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Scripting
+        - Map / Studio
+        - 3D (Blender)
+        - UI (Figma)
+        - QA
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Shared
+        - Linux (Tuxblox)
+        - Windows (Studio)
+        - Mobile
+    validations:
+      required: true
+  - type: input
+    id: related_docs
+    attributes:
+      label: Related specs
+      description: Link the PRD User Story, ROADMAP item, or technical spec this task satisfies.
+      placeholder: "docs/PRD.md (US-01), docs/ARCHITECTURE.md"
+    validations:
+      required: false
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary and scope
+      description: Describe what to build or change and reference Config modules instead of hardcoding values.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: List solo and 2-player verification steps required before closing this issue.
+      value: |
+        - [ ] Satisfies the referenced `docs/PRD.md` User Story or `docs/ROADMAP.md` task
+        - [ ] Solo test verified in Roblox Studio or Tuxblox
+        - [ ] 2-player local server test verified (required for Raid, Fuse Box, Alarm, Shield Dome, or Supply Crate features)
+    validations:
+      required: true

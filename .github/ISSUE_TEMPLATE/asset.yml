@@ -1,0 +1,63 @@
+name: Asset pipeline item
+description: Track a 3D model or 2D UI asset from docs/ART_UI_SPEC.md.
+labels: ["type:asset"]
+body:
+  - type: input
+    id: asset_id
+    attributes:
+      label: Asset ID
+      description: Exact Asset ID from docs/ART_UI_SPEC.md.
+      placeholder: "Mesh_Turret_Minigun_S1..S3 or UI_TopBar_Clock"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Outside Defense
+        - Inside Machine
+        - World & Combat
+        - UI Screen
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - Blender MCP
+        - Figma MCP
+        - Image Gen
+        - Roblox Native
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: true
+  - type: input
+    id: budget_or_placement
+    attributes:
+      label: Poly budget or UI placement
+      description: Target dimensions and triangle budget for 3D models, or screen placement for UI.
+      placeholder: "Size: 4W x 5H x 4D | Budget: 1,400 tris (or Placement: Top-Center)"
+    validations:
+      required: true
+  - type: textarea
+    id: spec_notes
+    attributes:
+      label: Specification notes and export checklist
+      value: |
+        - [ ] Matches `docs/ART_UI_SPEC.md` dimensions, poly budget, or `1920x1080` safe zones
+        - [ ] Pivot set to bottom-center (`Z = 0`), facing `-Z` (for 3D models)
+        - [ ] Exported to `assets/models/` (`.glb`) or `assets/ui/` (`.png`)
+        - [ ] Imported and verified in Roblox Studio or Tuxblox
+    validations:
+      required: true
